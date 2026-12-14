@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 export function ErrorTrigger() {
   const [shouldThrow, setShouldThrow] = useState(false);
 
   if (shouldThrow) {
-    throw new Error("Тестовая ошибка для Error Boundary");
+    throw new Error('Тестовая ошибка для Error Boundary');
   }
 
   return (

@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import type { Units } from "../types";
+import { useState, type FormEvent } from 'react';
+import type { Units } from '../types';
 
 interface Props {
   loading: boolean;
@@ -7,8 +7,8 @@ interface Props {
 }
 
 export function SearchBar({ loading, onSearch }: Props) {
-  const [city, setCity] = useState("");
-  const [units, setUnits] = useState<Units>("metric");
+  const [city, setCity] = useState('');
+  const [units, setUnits] = useState<Units>('metric');
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

@@ -1,5 +1,5 @@
-import { describeWeatherCode, formatTemperature } from "../api";
-import type { SearchResult } from "../hooks/useWeatherSearch";
+import { describeWeatherCode, formatTemperature } from '../api';
+import type { SearchResult } from '../hooks/useWeatherSearch';
 
 interface Props {
   result: SearchResult;

@@ -1,5 +1,5 @@
-export type Units = "metric" | "imperial";
-export type Status = "idle" | "loading" | "success" | "error";
+export type Units = 'metric' | 'imperial';
+export type Status = 'idle' | 'loading' | 'success' | 'error';
 
 export interface SavedLocation {
   id: string;
