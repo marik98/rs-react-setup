@@ -6,3 +6,4 @@
 - Создан `src/api.ts`: геокодинг и прогноз Open-Meteo. Запросы всегда идут в Celsius, конвертация в imperial выполняется при отображении, чтобы поле `tempC` оставалось честным.
 - Создан хук `src/hooks/useWeatherSearch.ts`: первичный поиск выполняется в `useEffect` с `AbortController`; отменённые запросы не обновляют состояние.
 - Реализован `ErrorBoundary` (классовый компонент) с логированием в `componentDidCatch` и кнопкой-триггером `ErrorTrigger`, бросающей ошибку в рендере.
+- UI декомпозирован: `SearchBar` (контролируемые `useState` инпут и селект единиц), `WeatherCard` (презентационный), `SavedLocations` (индивидуальный перезапрос через `useEffect` + `AbortController`).
