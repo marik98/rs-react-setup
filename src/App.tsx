@@ -1,20 +1,37 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole app here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard';
+import { SavedLocations } from './components/SavedLocations';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ErrorTrigger } from './components/ErrorTrigger';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { useSavedLocations } from './hooks/useSavedLocations';
+
 export function App() {
+  const { loading, error, result, search } = useWeatherSearch();
+  const { savedLocations, dispatch, handleSave, handleRemove } = useSavedLocations();
+
   return (
-    <main>
-      <h1>Start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ErrorBoundary>
+      <main>
+        <h1>Weather Dashboard</h1>
+        <SearchBar loading={loading} onSearch={search} />
+
+        {loading && <p>Загрузка...</p>}
+        {error && <p role="alert">{error}</p>}
+        {result && !loading && !error && <WeatherCard result={result} onSave={handleSave} />}
+
+        <section>
+          <h2>Сохранённые локации</h2>
+          <SavedLocations locations={savedLocations} onRemove={handleRemove} dispatch={dispatch} />
+        </section>
+
+        <section>
+          <h2>Проверка Error Boundary</h2>
+          <ErrorTrigger />
+        </section>
+      </main>
+    </ErrorBoundary>
   );
 }
+
+export default App;
