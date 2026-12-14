@@ -7,3 +7,4 @@
 - Создан хук `src/hooks/useWeatherSearch.ts`: первичный поиск выполняется в `useEffect` с `AbortController`; отменённые запросы не обновляют состояние.
 - Реализован `ErrorBoundary` (классовый компонент) с логированием в `componentDidCatch` и кнопкой-триггером `ErrorTrigger`, бросающей ошибку в рендере.
 - UI декомпозирован: `SearchBar` (контролируемые `useState` инпут и селект единиц), `WeatherCard` (презентационный), `SavedLocations` (индивидуальный перезапрос через `useEffect` + `AbortController`).
+- Собран `App`: связка `useWeatherSearch`, `useLocalStorage` + `useReducer`, список сохранённых локаций и `ErrorBoundary` вокруг всего приложения.
