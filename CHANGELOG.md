@@ -1,1 +1,19 @@
-# Decision log — Character Catalog (Task 2)
+# Decision log
+
+## 2026-12-21
+
+## Шаг 1 — Подготовка ветки и проверка старта
+
+- Создана ветка `routing_marik98` от ветки `routing`.
+- Установлены зависимости: `react-router`, `@testing-library/user-event`, `@vitest/coverage-v8`.
+- Установлен браузер Chromium для Playwright.
+- Проверен стартовый проект: `verify:harness`, `lint`, `test`, `e2e` — без ошибок.
+
+## Шаг 2 — Выбор решений
+
+- Роутер: React Router, декларативный режим (`BrowserRouter` + `Routes`).
+  - Решение: простая настройка SPA, есть `Outlet`, `useSearchParams`, `useParams`, `useNavigate`.
+- Схема URL: список и пагинация в query (`?page=1&search=rick`), деталь в path (`/characters/:id`) с сохранением query.
+  - Решение: `?page=1` всегда присутствует в URL, параметры поиска/страницы не теряются при открытии и закрытии детали.
+- E2E: одна спецификация `e2e/routing.spec.ts`, сеть мокается через `page.route`, локаторы по ролям.
+  - Решение: детерминированные тесты и компактная структура для сценариев пагинации, детали, поиска и 404.
