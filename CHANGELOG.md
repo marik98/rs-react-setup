@@ -23,3 +23,9 @@
 - Созданы `src/types.ts` и `src/api/characters.ts`.
 - Реализованы `fetchCharacters(page, search)` и `fetchCharacter(id)`.
 - Ответ 404 от списка обрабатывается как пустой результат поиска.
+
+## Шаг 4 — Хуки загрузки данных
+
+- Созданы `src/hooks/useCharacters.ts` и `src/hooks/useCharacter.ts`.
+- `useCharacters` загружает список по `page` и `search`, `useCharacter` — деталь по `id`.
+- Добавлена защита от гонок запросов и вычисление состояния загрузки по ключу запроса.
