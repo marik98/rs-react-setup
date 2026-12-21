@@ -8,7 +8,7 @@ interface CharacterResult {
   error: string | null;
 }
 
-export function useCharacter(id: string | undefined) {
+export function useCharacter(id?: string) {
   const [result, setResult] = useState<CharacterResult | null>(null);
 
   useEffect(() => {
