@@ -29,3 +29,10 @@
 - Созданы `src/hooks/useCharacters.ts` и `src/hooks/useCharacter.ts`.
 - `useCharacters` загружает список по `page` и `search`, `useCharacter` — деталь по `id`.
 - Добавлена защита от гонок запросов и вычисление состояния загрузки по ключу запроса.
+
+## Шаг 5 — Макет, страницы и маршруты
+
+- Созданы `Layout`, `CharactersCatalog`, `CharacterDetail`, `AboutPage`, `NotFoundPage`, `AppRoutes`.
+- Настроен React Router: вложенный маршрут `:id` через `Outlet`, редирект с `/` на `/characters?page=1`, страница 404.
+- Список, поиск и пагинация синхронизированы с URL; деталь сохраняет query при открытии и закрытии.
+- Логика URL-параметров вынесена в `useCatalogParams`, а части списка — в `SearchInput`, `CharacterList`, `Pagination`, чтобы соблюсти лимит длины функции.
