@@ -1,20 +1,22 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole app here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { CartFlyout } from './components/CartFlyout';
+import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
+import { ThemeProvider } from './context/ThemeContext';
+import './App.css';
+
 export function App() {
   return (
-    <main>
-      <h1>Start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ThemeProvider>
+      <div className="app">
+        <header>
+          <h1>Mini Shop</h1>
+          <ThemeToggle />
+        </header>
+        <main>
+          <ProductList />
+          <CartFlyout />
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
