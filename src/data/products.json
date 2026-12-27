@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Backpack",
+    "price": 109.95,
+    "description": "Foldsack No. 1 Backpack",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23cccccc'/%3E%3C/svg%3E"
+  },
+  {
+    "id": 2,
+    "title": "T-Shirt",
+    "price": 22.3,
+    "description": "Mens Casual Slim Fit T-Shirts",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23bbbbbb'/%3E%3C/svg%3E"
+  },
+  {
+    "id": 3,
+    "title": "Jacket",
+    "price": 55.99,
+    "description": "Mens Cotton Jacket",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23aaaaaa'/%3E%3C/svg%3E"
+  },
+  {
+    "id": 4,
+    "title": "Bracelet",
+    "price": 695,
+    "description": "Gold Plated Bracelet",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23999999'/%3E%3C/svg%3E"
+  }
+]
