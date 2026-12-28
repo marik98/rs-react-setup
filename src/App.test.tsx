@@ -23,6 +23,16 @@ describe('App', () => {
     expect(screen.getByText('Cart (1)')).toBeInTheDocument();
   });
 
+  it('persists cart count across navigation', async () => {
+    render(<App />);
+    await userEvent.click(screen.getAllByRole('button', { name: /add to cart/iu })[0]);
+    await userEvent.click(screen.getByRole('button', { name: /about/iu }));
+    expect(screen.getByRole('heading', { name: /about/iu })).toBeInTheDocument();
+    expect(screen.getByText('Cart (1)')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /shop/iu }));
+    expect(screen.getByText('Cart (1)')).toBeInTheDocument();
+  });
+
   it('changes quantity and removes item', async () => {
     render(<App />);
     await userEvent.click(screen.getAllByRole('button', { name: /add to cart/iu })[0]);
