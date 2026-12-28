@@ -1,0 +1,49 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --border: #dddddd;
+}
+
+[data-theme='dark'] {
+  --bg: #111111;
+  --text: #eeeeee;
+  --border: #333333;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+aside {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  border: 1px solid var(--border);
+  padding: 1rem;
+}

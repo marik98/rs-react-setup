@@ -1,20 +1,50 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole app here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { CartFlyout } from './components/CartFlyout';
+import { ProductList } from './components/ProductList';
+import { ThemeToggle } from './components/ThemeToggle';
+import { ThemeProvider } from './context/ThemeContext';
+import './App.css';
+
+type View = 'shop' | 'about';
+
 export function App() {
+  const [view, setView] = useState<View>('shop');
+
   return (
-    <main>
-      <h1>Start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ThemeProvider>
+      <div className="app">
+        <header>
+          <h1>Mini Shop</h1>
+          <nav aria-label="Main navigation">
+            <button
+              type="button"
+              onClick={() => setView('shop')}
+              aria-current={view === 'shop' ? 'page' : undefined}
+            >
+              Shop
+            </button>
+            <button
+              type="button"
+              onClick={() => setView('about')}
+              aria-current={view === 'about' ? 'page' : undefined}
+            >
+              About
+            </button>
+          </nav>
+          <ThemeToggle />
+        </header>
+        <main>
+          {view === 'shop' ? (
+            <ProductList />
+          ) : (
+            <section>
+              <h2>About</h2>
+              <p>Mini Shop demo for state management and context.</p>
+            </section>
+          )}
+          <CartFlyout />
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
